@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveEase — Car Rental & Fleet Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <div class="logo">Drive<span>Ease</span></div>
+            <div class="nav-tabs">
+                <button class="tab-btn active" data-tab="fleetTab">Fleet & Booking</button>
+                <button class="tab-btn" data-tab="bookingsTab">Bookings & Returns</button>
+                <button class="tab-btn" data-tab="adminTab">+ Add Vehicle</button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Smart Fleet Rental & Polymorphic Pricing</h1>
+            <p>Select a vehicle category, preview dynamic rate rules in real time, and manage active reservations.</p>
+            <div class="stats-bar">
+                <div class="stat-box">
+                    <span class="stat-num" id="statTotal">0</span>
+                    <span class="stat-label">Total Fleet</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num" id="statAvailable">0</span>
+                    <span class="stat-label">Available Now</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num" id="statActive">0</span>
+                    <span class="stat-label">Active Rentals</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num" id="statRevenue">$0</span>
+                    <span class="stat-label">Total Revenue</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- TAB 1: FLEET & BOOKING -->
+        <div id="fleetTab" class="tab-content active">
+            <div class="layout-split">
+                <section class="card">
+                    <div class="section-header">
+                        <h2>Explore Fleet</h2>
+                        <div class="filters">
+                            <input type="text" id="searchInput" placeholder="Search brand or model...">
+                            <select id="typeFilter">
+                                <option value="ALL">All Categories</option>
+                                <option value="HATCHBACK">Hatchback</option>
+                                <option value="SEDAN">Sedan</option>
+                                <option value="SUV">SUV</option>
+                                <option value="LUXURY">Luxury</option>
+                            </select>
+                            <label class="checkbox-inline">
+                                <input type="checkbox" id="availableOnly"> Available only
+                            </label>
+                        </div>
+                    </div>
+                    <div id="vehicleGrid" class="fleet-grid"></div>
+                </section>
+
+                <aside class="card sticky-panel">
+                    <h2>Instant Reservation</h2>
+                    <form id="bookingForm">
+                        <label>Selected Vehicle
+                            <select id="vehicleSelect" required></select>
+                        </label>
+
+                        <label>Rental Duration (Days)
+                            <input type="number" id="daysInput" min="1" max="60" value="3" required>
+                        </label>
+
+                        <div class="quote-card">
+                            <div class="quote-row">
+                                <span>Applied OOP Pricing Rule:</span>
+                                <strong id="quoteRule">—</strong>
+                            </div>
+                            <div class="quote-total">
+                                <span>Estimated Total:</span>
+                                <strong id="quoteDisplay">$0.00</strong>
+                            </div>
+                        </div>
+
+                        <label>Customer Full Name
+                            <input type="text" id="customerName" placeholder="e.g. Rohan Verma" required>
+                        </label>
+
+                        <label>Email Address
+                            <input type="email" id="customerEmail" placeholder="rohan@example.com" required>
+                        </label>
+
+                        <label>Phone Number
+                            <input type="tel" id="customerPhone" placeholder="+91 98765 43210" required>
+                        </label>
+
+                        <button type="submit" class="btn-primary full-width">Confirm Booking</button>
+                    </form>
+                </aside>
+            </div>
+        </div>
+
+        <!-- TAB 2: BOOKING HISTORY & RETURNS -->
+        <div id="bookingsTab" class="tab-content">
+            <section class="card">
+                <div class="section-header">
+                    <h2>Reservation Ledger</h2>
+                    <button class="btn-secondary" onclick="refreshAll()">Refresh Data</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Vehicle</th>
+                                <th>Customer</th>
+                                <th>Phone</th>
+                                <th>Days</th>
+                                <th>Total Paid</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- TAB 3: ADD NEW VEHICLE -->
+        <div id="adminTab" class="tab-content">
+            <section class="card narrow-card">
+                <h2>Add Vehicle to Fleet</h2>
+                <p class="subtitle">New vehicles are instantiated via <code>VehicleFactory</code> based on category.</p>
+                <form id="addVehicleForm">
+                    <div class="form-grid-2">
+                        <label>Brand
+                            <input type="text" id="vBrand" placeholder="e.g. Audi" required>
+                        </label>
+                        <label>Model
+                            <input type="text" id="vModel" placeholder="e.g. A6" required>
+                        </label>
+                        <label>Category (Subclass)
+                            <select id="vType" required>
+                                <option value="HATCHBACK">Hatchback (10% off 5+ days)</option>
+                                <option value="SEDAN">Sedan (Flat daily rate)</option>
+                                <option value="SUV">SUV (+$15/day insurance)</option>
+                                <option value="LUXURY">Luxury (+18% service tax)</option>
+                            </select>
+                        </label>
+                        <label>Fuel Type
+                            <select id="vFuel" required>
+                                <option value="Petrol">Petrol</option>
+                                <option value="Diesel">Diesel</option>
+                                <option value="Hybrid">Hybrid</option>
+                                <option value="Electric">Electric</option>
+                            </select>
+                        </label>
+                        <label>Seating Capacity
+                            <input type="number" id="vSeats" min="2" max="9" value="5" required>
+                        </label>
+                        <label>Base Daily Rate ($)
+                            <input type="number" id="vRate" min="10" step="0.5" placeholder="65" required>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-primary">Add Vehicle</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <div id="toast" class="toast"></div>
+    <script src="app.js"></script>
+</body>
+</html>
